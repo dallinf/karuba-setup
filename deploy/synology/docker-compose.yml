@@ -1,0 +1,14 @@
+name: karuba-setup
+
+services:
+  web:
+    image: ${IMAGE_NAME:-karuba-setup}:${TAG:-latest}
+    container_name: karuba-setup
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PHX_SERVER: "true"
+      PORT: "4000"
+    ports:
+      - "${HOST_PORT:-4041}:4000"

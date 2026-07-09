@@ -1,0 +1,160 @@
+/* See the Tailwind configuration guide for advanced usage
+   https://tailwindcss.com/docs/configuration */
+
+@import "tailwindcss" source(none);
+@source "../css";
+@source "../js";
+@source "../../lib/karuba_setup_web";
+
+/* A Tailwind plugin that makes "hero-#{ICON}" classes available.
+   The heroicons installation itself is managed by your mix.exs */
+@plugin "../vendor/heroicons";
+
+/* Add variants based on LiveView classes */
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+/* Make LiveView wrapper divs transparent for layout */
+[data-phx-session], [data-phx-teleported-src] { display: contents }
+
+/* This file is for your main application CSS */
+
+body {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.karuba-player-board {
+  width: 100%;
+  max-width: 40rem;
+}
+
+.karuba-player-board__title {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.karuba-player-board__frame {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    ". top ."
+    "left grid right"
+    ". bottom .";
+  grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem;
+  grid-template-rows: 2.25rem minmax(0, 1fr) 2.25rem;
+  width: 100%;
+  aspect-ratio: 8 / 7;
+  overflow: hidden;
+  border: 2px solid #4f7f59;
+  border-radius: 8px;
+  background: #edf5d7;
+}
+
+.karuba-player-board__top-edge,
+.karuba-player-board__bottom-edge {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.karuba-player-board__left-edge,
+.karuba-player-board__right-edge {
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+
+.karuba-player-board__top-edge {
+  grid-area: top;
+}
+
+.karuba-player-board__bottom-edge {
+  grid-area: bottom;
+}
+
+.karuba-player-board__left-edge {
+  grid-area: left;
+}
+
+.karuba-player-board__right-edge {
+  grid-area: right;
+}
+
+.karuba-player-board__grid {
+  grid-area: grid;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  background: #c9df9f;
+}
+
+.karuba-player-board__cell {
+  border-right: 1px solid rgba(65, 104, 65, 0.25);
+  border-bottom: 1px solid rgba(65, 104, 65, 0.25);
+  background: #dce9b7;
+}
+
+.karuba-player-board__position {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  font-size: 0.625rem;
+  font-weight: 800;
+}
+
+.karuba-player-board__position--beach {
+  background: #bdeaf3;
+  color: #195f7a;
+}
+
+.karuba-player-board__position--jungle {
+  background: #bbda85;
+  color: #315f35;
+}
+
+.karuba-player-board__marker {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.3);
+  color: #ffffff;
+  font-size: 0.625rem;
+  font-weight: 900;
+}
+
+.karuba-player-board__marker--temple {
+  border-radius: 4px;
+  transform: rotate(45deg);
+}
+
+.karuba-player-board__marker-letter--temple {
+  display: block;
+  transform: rotate(-45deg);
+}
+
+.karuba-player-board__marker--purple {
+  background: #7146b7;
+}
+
+.karuba-player-board__marker--brown {
+  background: #86522f;
+}
+
+.karuba-player-board__marker--blue {
+  background: #267bc1;
+}
+
+.karuba-player-board__marker--yellow {
+  background: #f6c646;
+  color: #45360d;
+}
