@@ -34,9 +34,9 @@ Run the full precommit check:
 mix precommit
 ```
 
-## Synology Defaults
+## Synology Deployment
 
-The Synology deployment files default to:
+Karuba Setup is designed to build directly on the Synology NAS, then run as a Container Manager Compose project. Its defaults are:
 
 - Host port: `4041`
 - Container port: `4000`
@@ -44,21 +44,20 @@ The Synology deployment files default to:
 - Container name: `karuba-setup`
 - Reverse-proxy path: `/karuba-setup`
 
-Build a NAS-ready bundle:
+The full NAS checkout, Buildx, image-build, Compose, update, and reverse-proxy instructions are in [the Synology deployment guide](docs/deployment/synology-nas.md).
+
+The normal on-NAS update sequence is:
 
 ```sh
-PLATFORM=linux/amd64 \
-PHX_HOST=YOUR_NAS_OR_DOMAIN \
-HOST_PORT=4041 \
-PHX_URL_PATH=/karuba-setup \
-scripts/synology-build-image.sh
-```
+cd ~/Projects/karuba-setup
+git pull --ff-only
 
-Deploy over SSH:
+PLATFORM=linux/amd64 PHX_HOST=YOUR_DOMAIN HOST_PORT=4041 \
+PHX_URL_SCHEME=https PHX_URL_PORT=443 PHX_URL_PATH=/karuba-setup \
+PHX_CHECK_ORIGIN=https://YOUR_DOMAIN scripts/synology-build-image.sh
 
-```sh
-NAS_HOST=YOUR_NAS_OR_DOMAIN \
-NAS_USER=YOUR_USER \
-NAS_PATH=/volume1/docker/karuba-setup \
-scripts/synology-deploy-ssh.sh
+sudo cp deploy/synology/dist/docker-compose.yml /volume1/docker/karuba-setup/
+sudo cp deploy/synology/dist/.env /volume1/docker/karuba-setup/
+cd /volume1/docker/karuba-setup
+sudo docker compose --env-file .env up -d
 ```
